@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Nicol 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset de estilos básicos */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Estilos del cuerpo de la página */
+    body {
+      height: 100vh; /* Altura completa del viewport */
+      font-family: 'Poppins', sans-serif; /* Fuente principal */
+      /* Degradado de fondo animado */
+      background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ade80, #facc15, #fb7185);
+      background-size: 1000% 1000%; /* Tamaño grande para la animación */
+      animation: gradientBG 20s ease infinite; /* Animación de degradado */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden; /* Oculta el desbordamiento */
+      position: relative;
+      color: #4b0442; /* Color de texto predeterminado */
+    }
+
+    /* Animación del degradado de fondo */
+    @keyframes gradientBG {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+
+    /* Estilos generales para la tarjeta y la nota */
+    .card, .note {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); /* Degradado de fondo */
+      box-shadow: 0 10px 20px rgba(255, 105, 135, 0.6); /* Sombra suave */
+      border-radius: 20px; /* Bordes redondeados */
+      padding: 35px; /* Espaciado interno */
+      color: #fff; /* Color de texto */
+      text-align: center; /* Texto centrado */
+      cursor: pointer; /* Cursor de puntero */
+      position: relative;
+      transition: all 0.4s ease; /* Transición suave en cambios */
+      z-index: 10; /* Capa superior */
+      max-height: 90vh; /* Altura máxima para el contenido */
+      overflow-y: auto; /* Desplazamiento vertical si el contenido es largo */
+    }
+
+    /* Estilos específicos de la tarjeta inicial */
+    .card {
+      width: 400px; /* Ancho fijo */
+      animation: floatMove 6s ease-in-out infinite; /* Animación de flotación */
+    }
+
+    /* Estilos específicos de la nota (carta) */
+    .note {
+      width: 80%; /* Ancho responsivo */
+      max-width: 800px; /* Ancho máximo */
+      display: none; /* Oculto por defecto */
+      background: #fffafc; /* Fondo claro */
+      color: #6a0a4f; /* Color de texto oscuro */
+      cursor: default; /* Cursor predeterminado */
+    }
+
+    /* Clase para mostrar la nota */
+    .note.show {
+      display: block;
+    }
+
+    /* Animación de flotación para la tarjeta */
+    @keyframes floatMove {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Estilos para el texto con animación de corazón */
+    .heart-text span {
+      display: inline-block; /* Permite aplicar transformaciones individuales */
+      color: #ff3c71; /* Color del texto */
+      animation: heartbeat 1.5s infinite; /* Animación de latido */
+      animation-delay: calc(var(--i) * 0.16s); /* Retraso basado en el índice */
+      font-family: 'Georgia', serif; /* Fuente estilizada */
+      font-style: italic; /* Cursiva */
+    }
+
+    /* Animación de latido para el texto */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1);}
+      50% { transform: scale(1.35); color: #ff1e5a; text-shadow: 0 0 20px #ff1e5a;}
+    }
+
+    /* Estilos del párrafo en la tarjeta */
+    .card p {
+      font-weight: 400;
+      font-size: 1.1rem;
+    }
+
+    /* Estilos del título en la nota */
+    .note h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    /* Estilos del párrafo en la nota */
+    .note p {
+      font-size: 1.1rem;
+      text-align: justify; /* Texto justificado */
+      line-height: 1.6; /* Altura de línea */
+    }
+
+    /* Estilos del botón de cerrar */
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: #ff4d6d; /* Color de fondo */
+      color: white; /* Color de texto */
+      border: none;
+      border-radius: 50%; /* Completamente redondo */
+      width: 35px;
+      height: 35px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3); /* Sombra */
+    }
+
+    /* Estilos del botón de aceptar */
+    .accept-btn {
+      margin-top: 25px;
+      padding: 10px 25px;
+      font-size: 1.1rem;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(255, 105, 135, 0.4);
+      transition: background 0.3s ease; /* Transición suave al pasar el ratón */
+    }
+
+    /* Efecto hover para el botón de aceptar */
+    .accept-btn:hover {
+      background: #e6004c;
+    }
+
+    /* Contenedor de corazones flotantes */
+    .hearts {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; /* Ignora eventos del ratón */
+      z-index: 1; /* Capa inferior */
+    }
+
+    /* Estilos de un corazón individual */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff4d6d;
+      transform: rotate(45deg); /* Forma de corazón */
+      animation: floatHeart 10s linear infinite; /* Animación de flotación */
+      opacity: 0.8;
+    }
+
+    /* Pseudo-elementos para completar la forma del corazón */
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff4d6d;
+      border-radius: 50%; /* Círculos para las partes superiores */
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    /* Animación de flotación para los corazones */
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) scale(0.5) rotate(45deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5) rotate(45deg); opacity: 0; }
+    }
+
+    /* Estilos del iframe (para música) */
+    iframe {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      width: 60px;
+      height: 60px;
+      z-index: 100;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255,105,180,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card" id="card" onclick="openNote()">
+    <h2 class="heart-text">
+      <span style="--i:0;">F</span><span style="--i:1;">e</span><span style="--i:2;">l</span><span style="--i:3;">i</span><span style="--i:4;">z</span>
+      <span style="--i:5;"> </span>
+      <span style="--i:6;">C</span><span style="--i:7;">u</span><span style="--i:8;">m</span><span style="--i:9;">p</span><span style="--i:10;">l</span><span style="--i:11;">e</span><span style="--i:12;">a</span><span style="--i:13;">ñ</span><span style="--i:14;">o</span><span style="--i:15;">s</span>
+      <span style="--i:16;"> </span>
+      <span style="--i:17;">N</span><span style="--i:18;">a</span></span><span style="--i:19;">t</span><span style="--i:20;">i</span>
+    </h2>
+    <p>Haz clic aquí para leer algo especial...</p>
+  </div>
+
+  <div class="note" id="note">
+    <button class="close-btn" onclick="closeNote()">×</button>
+    <h2>Mi mensaje para ti</h2>
+    <p>
+      Hoy es un día especial porque celebra a alguien que no se parece a nadie más. No eres una más del montón; eres tú, con tu forma única de ser, de pensar y de transmitir calma y buena energía sin esfuerzo.<br><br>
+Tu amabilidad, tu manera de expresarte y esa luz tranquila que llevas hacen que cada conversación contigo tenga un valor especial. Eres una chica increíble, linda por fuera, pero aún más por lo que reflejas cuando hablas y cuando simplemente eres tú.<br><br>
+A veces la vida pone pausas necesarias, silencios que ayudan a ordenar lo que uno siente. Pero incluso en esos espacios, hay personas que siguen siendo importantes, y tú eres una de ellas.<br><br>
+Mereces un cumpleaños lleno de sonrisas sinceras, de momentos tranquilos y de personas que te rodeen con cariño genuino. Que este nuevo año te regale paz, crecimiento y razones para sentirte orgullosa de todo lo que eres.<br><br>
+Quería que supieras que para mí sigues siendo alguien valioso, desde el respeto, la admiración y el aprecio sincero. Lo que venga más adelante, si llega, que sea natural, sin prisa y con verdad.<br><br>
+Disfruta tu día, celébrate mucho. Feliz cumpleaños, Nicol 🤍🥦
+    </p>
+    <button class="accept-btn" onclick="showMessageBox('Muchas gracias por leerlo, espero lo pases genial 💖')">Muah</button>
+  </div>
+
+  <iframe
+  src="https://www.youtube.com/embed/h4s4VLU2RTs"
+  frameborder="0"
+  allow="autoplay; encrypted-media"
+  allowfullscreen>
+</iframe>
+
+  <script>
+    /**
+     * Muestra la nota (carta) y oculta la tarjeta inicial.
+     */
+    function openNote() {
+      document.getElementById('card').style.display = 'none';
+      document.getElementById('note').classList.add('show');
+    }
+
+    /**
+     * Oculta la nota (carta) y muestra la tarjeta inicial.
+     */
+    function closeNote() {
+      document.getElementById('note').classList.remove('show');
+      document.getElementById('card').style.display = 'block';
+    }
+
+    /**
+     * Muestra un mensaje personalizado en lugar de un alert.
+     * @param {string} message - El mensaje a mostrar.
+     */
+    function showMessageBox(message) {
+        // Crear un div para el mensaje
+        const messageBox = document.createElement('div');
+        messageBox.style.position = 'fixed';
+        messageBox.style.top = '50%';
+        messageBox.style.left = '50%';
+        messageBox.style.transform = 'translate(-50%, -50%)';
+        messageBox.style.background = '#fff';
+        messageBox.style.padding = '20px';
+        messageBox.style.borderRadius = '10px';
+        messageBox.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+        messageBox.style.zIndex = '1000';
+        messageBox.style.textAlign = 'center';
+        messageBox.style.color = '#6a0a4f';
+        messageBox.style.fontFamily = 'Poppins, sans-serif';
+        messageBox.innerHTML = `
+            <p>${message}</p>
+            <button onclick="this.parentNode.remove()" style="margin-top: 15px; padding: 8px 15px; background: #ff4d6d; color: white; border: none; border-radius: 5px; cursor: pointer;">Cerrar</button>
+        `;
+        document.body.appendChild(messageBox);
+    }
+
+    // Genera corazones flotantes aleatorios en el fondo
+    const heartContainer = document.getElementById('hearts');
+    for (let i = 0; i < 40; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw'; // Posición horizontal aleatoria
+      heart.style.animationDuration = 5 + Math.random() * 10 + 's'; // Duración de animación aleatoria
+      heart.style.opacity = 0.4 + Math.random() * 0.6; // Opacidad aleatoria
+      heart.style.transform = `scale(${0.5 + Math.random()}) rotate(45deg)`; // Tamaño y rotación aleatorios
+      heartContainer.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
